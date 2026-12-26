@@ -1,9 +1,53 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+
+    <!-- NuGet Package Metadata -->
+    <IsPackable>true</IsPackable>
+    <PackageId>DirectChart.WPF</PackageId>
+    <Version>1.0.0</Version>
+    <Title>DirectChart.WPF</Title>
+    <Authors>Aleksandr Smirnov</Authors>
+    <Company>Aleksandr Smirnov</Company>
+    <Product>DirectChart.WPF</Product>
+    <Copyright>Copyright (c) 2026 Aleksandr Smirnov</Copyright>
+    <Description>Hardware-accelerated Direct3D 11 and Direct2D WPF charting library supporting 500,000+ raw data points at 60+ FPS without aggregation. Includes Line, Area, Step, Scatter, Bar, Histogram, Stem, Spline, RangeBand, Pie/Donut, and Radar charts.</Description>
+    <PackageTags>wpf;chart;charts;direct3d;direct3d11;d3d11;direct2d;vortice;gpu;high-performance;plotting;telemetry;realtime</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/6demon89/DirectChart.WPF</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/6demon89/DirectChart.WPF.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReleaseNotes>Initial standalone release of DirectChart.WPF.</PackageReleaseNotes>
+
+    <!-- Documentation, Symbols, Reproducibility & Validation -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <EnablePackageValidation>true</EnablePackageValidation>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Vortice.D3DCompiler" Version="3.8.3" />
+    <PackageReference Include="Vortice.Direct2D1" Version="3.8.3" />
+    <PackageReference Include="Vortice.Direct3D11" Version="3.8.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Shaders\*.hlsl" />
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+    <None Include="Assets\icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
 </Project>

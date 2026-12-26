@@ -1,3 +1,5 @@
 <Solution>
   <Project Path="DirectChart.WPF/DirectChart.WPF.csproj" />
+  <Project Path="DirectChart.WPF.Demo/DirectChart.WPF.Demo.csproj" />
+  <Project Path="DirectChart.WPF.Tests/DirectChart.WPF.Tests.csproj" />
 </Solution>
