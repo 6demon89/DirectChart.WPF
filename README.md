@@ -89,23 +89,6 @@ dotnet test DirectChart.WPF.Tests/DirectChart.WPF.Tests.csproj -c Release --no-b
 dotnet pack DirectChart.WPF/DirectChart.WPF.csproj -c Release --no-build -o artifacts
 ```
 
-This generates both `artifacts/DirectChart.WPF.<version>.nupkg` and the symbol package `artifacts/DirectChart.WPF.<version>.snupkg`.
-
-## Publishing to NuGet.org
-
-### Manual Publish
-
-```bash
-dotnet nuget push artifacts/DirectChart.WPF.1.0.0.nupkg --api-key YOUR_API_KEY --source https://api.nuget.org/v3/index.json --skip-duplicate
-```
-
-### Automated Release (GitHub Actions)
-
-1. Add a repository secret named `NUGET_API_KEY` containing your NuGet.org API key.
-2. Push a version tag (e.g., `git tag v1.0.0 && git push origin v1.0.0`) or manually run the **Publish NuGet** workflow with a version input.
-
-The workflow builds in Release, runs all unit tests, packs `.nupkg` and `.snupkg`, pushes them to NuGet.org, and attaches the packages to a GitHub Release when triggered by a tag.
-
 ## License
 
 MIT — see [LICENSE.txt](LICENSE.txt).
